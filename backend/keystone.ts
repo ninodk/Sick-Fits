@@ -1,0 +1,41 @@
+/* eslint-disable @typescript-eslint/quotes */
+/* eslint-disable quotes */
+/* eslint-disable prettier/prettier */
+// eslint-disable-next-line @typescript-eslint/quotes, quotes
+import "dotenv/config";
+import { config, createSchema } from "@keystone-next/keystone/schema";
+// Connnect with our database or when it is unavailable fallback on local
+const databaseURL =
+  process.env.DATABASE_URL || "mongodb://localhost/keystone-sick-fits-tutorial";
+
+const sessionConfig = {
+  // Lifetime of the cookie that specifies how long the user stays logged in
+  maxAge: 60 * 60 * 24 * 360, // seconds x minutes x hours x days
+  // when generating the cookie u need a secret ; should not be available to anyone
+  secret: process.env.COOKIE_SECRET,
+};
+
+export default config({
+  server: {
+    cors: {
+      // Because the backend runs on a different port we need to allow to let the data go from the backend to the frontend
+      origin: [process.env.FRONTEND_URL],
+      credentials: true, // It will pass along the cookie
+    },
+  },
+  db: {
+    adapter: "mongoose",
+    url: databaseURL,
+    // TODO: Add seeding here
+  },
+  // Keystone refers to our datatypes as lists (list of users, products, items)
+  lists: createSchema({
+    // Schema items go in here
+  }),
+  // Do you want people to access the Keystone UI to manage items?
+  ui: {
+    // TODO: Change this to roles
+    isAccessAllowed: () => true,
+  },
+  // TODO: Add session values here
+});
