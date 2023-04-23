@@ -4,7 +4,7 @@ export default class MyDocument extends Document {
   render() {
     return (
       <Html lang="en-US">
-        {/* head */}
+        <Head />
         <body>
           <Main />
           <NextScript />

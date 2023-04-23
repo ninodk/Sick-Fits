@@ -46,7 +46,7 @@ const InnerStyles = styled.div`
   margin: 0 auto;
   padding: 2rem;
 `;
-export default function Page({ children, cool }) {
+export default function Page({ children }) {
   return (
     <div>
       <GlobalStyles />
@@ -57,6 +57,6 @@ export default function Page({ children, cool }) {
 }
 
 Page.propTypes = {
-  cool: PropTypes.string,
+  /* cool: PropTypes.string, */
   children: PropTypes.any, // Children can be anything. It can be an array of nodes or a single node
 };
