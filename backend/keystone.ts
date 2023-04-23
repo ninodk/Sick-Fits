@@ -4,6 +4,7 @@
 // eslint-disable-next-line @typescript-eslint/quotes, quotes
 import "dotenv/config";
 import { config, createSchema } from "@keystone-next/keystone/schema";
+import { User } from "./schemas/User";
 // Connnect with our database or when it is unavailable fallback on local
 const databaseURL =
   process.env.DATABASE_URL || "mongodb://localhost/keystone-sick-fits-tutorial";
@@ -30,7 +31,8 @@ export default config({
   },
   // Keystone refers to our datatypes as lists (list of users, products, items)
   lists: createSchema({
-    // Schema items go in here
+    // Schema items (DataTypes) go in here
+    User, //= User: User
   }),
   // Do you want people to access the Keystone UI to manage items?
   ui: {

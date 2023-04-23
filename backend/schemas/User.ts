@@ -1,0 +1,17 @@
+/* eslint-disable quotes */
+/* eslint-disable @typescript-eslint/quotes */
+/* eslint-disable prettier/prettier */
+import { text, password, relationship } from "@keystone-next/fields";
+import { list } from "@keystone-next/keystone/schema";
+
+// Named export, not a default export, makes auto imports works nicer
+export const User = list({
+  // access:
+  // ui: {}
+  fields: {
+    name: text({ isRequired: true }),
+    email: text({ isRequired: true, isUnique: true }),
+    password: password(),
+    // TODO: Add roles, cart and orders
+  },
+});
