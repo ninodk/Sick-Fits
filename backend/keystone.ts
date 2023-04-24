@@ -10,6 +10,7 @@ import {
   statelessSessions,
 } from "@keystone-next/keystone/session";
 import { User } from "./schemas/User";
+import { Product } from "./schemas/Product";
 // Connnect with our database or when it is unavailable fallback on local
 const databaseURL =
   process.env.DATABASE_URL || "mongodb://localhost/keystone-sick-fits-tutorial";
@@ -50,6 +51,7 @@ export default withAuth(
     lists: createSchema({
       // Schema items (DataTypes) go in here
       User, //= User: User
+      Product,
     }),
     // Do you want people to access the Keystone UI to manage items?
     ui: {
