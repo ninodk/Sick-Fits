@@ -11,6 +11,7 @@ import {
 } from "@keystone-next/keystone/session";
 import { User } from "./schemas/User";
 import { Product } from "./schemas/Product";
+import { ProductImage } from "./schemas/ProductImage";
 // Connnect with our database or when it is unavailable fallback on local
 const databaseURL =
   process.env.DATABASE_URL || "mongodb://localhost/keystone-sick-fits-tutorial";
@@ -52,6 +53,7 @@ export default withAuth(
       // Schema items (DataTypes) go in here
       User, //= User: User
       Product,
+      ProductImage,
     }),
     // Do you want people to access the Keystone UI to manage items?
     ui: {
