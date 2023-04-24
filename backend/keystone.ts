@@ -12,6 +12,7 @@ import {
 import { User } from "./schemas/User";
 import { Product } from "./schemas/Product";
 import { ProductImage } from "./schemas/ProductImage";
+import { insertSeedData } from "./seed-data";
 // Connnect with our database or when it is unavailable fallback on local
 const databaseURL =
   process.env.DATABASE_URL || "mongodb://localhost/keystone-sick-fits-tutorial";
@@ -46,7 +47,15 @@ export default withAuth(
     db: {
       adapter: "mongoose",
       url: databaseURL,
-      // TODO: Add seeding here
+      async onConnect(keystone) {
+        console.log("Connected to the database!");
+        console.log(keystone);
+
+        // We don't want to seed our database everytime we run it, only when someone passes an argument to keystone
+        if (process.argv.includes("--seed-data")) {
+          await insertSeedData(keystone);
+        }
+      },
     },
     // Keystone refers to our datatypes as lists (list of users, products, items)
     lists: createSchema({
@@ -60,10 +69,9 @@ export default withAuth(
       // TODO: Change this to roles
       // isAccessAllowed: () => true, // This allows anybody to have access
       // Show the UI only for people who pass this test
-      isAccessAllowed: ({ session }) => {
-        console.log(session); // This writes our information about the user who is signed in to the console
-        return !!session?.data;
-      },
+      isAccessAllowed: ({ session }) =>
+        // console.log(session); // This writes our information about the user who is signed in to the console
+        !!session?.data,
     },
     session: withItemData(statelessSessions(sessionConfig), {
       User: `id`, // Passes the id in any other data we query along with every single session
