@@ -5,6 +5,10 @@
 import "dotenv/config";
 import { config, createSchema } from "@keystone-next/keystone/schema";
 import { createAuth } from "@keystone-next/auth";
+import {
+  withItemData,
+  statelessSessions,
+} from "@keystone-next/keystone/session";
 import { User } from "./schemas/User";
 // Connnect with our database or when it is unavailable fallback on local
 const databaseURL =
@@ -22,7 +26,7 @@ const { withAuth } = createAuth({
   identityField: "email", // Which field is going to identify the user
   secretField: "password",
   initFirstItem: {
-    // If we turn on auth, but there is no auth user yet, then how do we auth?
+    // If we turn on auth, but there is no auth user yet, then how do we auth? It gives us a initial form
     fields: ["name", "email", "password"],
     // TODO: Add in initial roles here
   },
@@ -50,8 +54,15 @@ export default withAuth(
     // Do you want people to access the Keystone UI to manage items?
     ui: {
       // TODO: Change this to roles
-      isAccessAllowed: () => true,
+      // isAccessAllowed: () => true, // This allows anybody to have access
+      // Show the UI only for people who pass this test
+      isAccessAllowed: ({ session }) => {
+        console.log(session); // This writes our information about the user who is signed in to the console
+        return !!session?.data;
+      },
     },
-    // TODO: Add session values here
+    session: withItemData(statelessSessions(sessionConfig), {
+      User: `id`, // Passes the id in any other data we query along with every single session
+    }),
   })
 );
