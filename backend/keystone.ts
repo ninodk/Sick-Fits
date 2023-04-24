@@ -4,6 +4,7 @@
 // eslint-disable-next-line @typescript-eslint/quotes, quotes
 import "dotenv/config";
 import { config, createSchema } from "@keystone-next/keystone/schema";
+import { createAuth } from "@keystone-next/auth";
 import { User } from "./schemas/User";
 // Connnect with our database or when it is unavailable fallback on local
 const databaseURL =
@@ -16,28 +17,41 @@ const sessionConfig = {
   secret: process.env.COOKIE_SECRET,
 };
 
-export default config({
-  server: {
-    cors: {
-      // Because the backend runs on a different port we need to allow to let the data go from the backend to the frontend
-      origin: [process.env.FRONTEND_URL],
-      credentials: true, // It will pass along the cookie
-    },
+const { withAuth } = createAuth({
+  listKey: "User", // It needs to new which schema is going to be responsible for being the user (forex Customer, User, ...)
+  identityField: "email", // Which field is going to identify the user
+  secretField: "password",
+  initFirstItem: {
+    // If we turn on auth, but there is no auth user yet, then how do we auth?
+    fields: ["name", "email", "password"],
+    // TODO: Add in initial roles here
   },
-  db: {
-    adapter: "mongoose",
-    url: databaseURL,
-    // TODO: Add seeding here
-  },
-  // Keystone refers to our datatypes as lists (list of users, products, items)
-  lists: createSchema({
-    // Schema items (DataTypes) go in here
-    User, //= User: User
-  }),
-  // Do you want people to access the Keystone UI to manage items?
-  ui: {
-    // TODO: Change this to roles
-    isAccessAllowed: () => true,
-  },
-  // TODO: Add session values here
 });
+
+export default withAuth(
+  config({
+    server: {
+      cors: {
+        // Because the backend runs on a different port we need to allow to let the data go from the backend to the frontend
+        origin: [process.env.FRONTEND_URL],
+        credentials: true, // It will pass along the cookie
+      },
+    },
+    db: {
+      adapter: "mongoose",
+      url: databaseURL,
+      // TODO: Add seeding here
+    },
+    // Keystone refers to our datatypes as lists (list of users, products, items)
+    lists: createSchema({
+      // Schema items (DataTypes) go in here
+      User, //= User: User
+    }),
+    // Do you want people to access the Keystone UI to manage items?
+    ui: {
+      // TODO: Change this to roles
+      isAccessAllowed: () => true,
+    },
+    // TODO: Add session values here
+  })
+);
