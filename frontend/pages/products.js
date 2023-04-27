@@ -1,7 +1,9 @@
+import Products from '../components/Products';
+
 export default function ProductPage() {
   return (
     <div>
-      <p>this is the sell page</p>
+      <Products />
     </div>
   );
 }
