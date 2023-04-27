@@ -1,3 +1,9 @@
+import CreateProduct from '../components/CreateProduct';
+
 export default function SellPage() {
-  return <p>this is the sell page</p>;
+  return (
+    <div>
+      <CreateProduct />
+    </div>
+  );
 }
