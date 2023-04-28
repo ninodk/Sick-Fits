@@ -9,7 +9,7 @@ export default function useForm(initialState = {}) {
       value = parseInt(value);
     }
     if (type === 'file') {
-      value[0] = e.target.files;
+      [value] = e.target.files; // Give us the first thing out of e.target.files and stick that thing into the value
     }
     // Hier gebruiken we niet e.target.value want state gaat hier een object zijn met meerdere values binnenin
     // Bijvoorbeeld
