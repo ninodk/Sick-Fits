@@ -1,6 +1,33 @@
+import gql from 'graphql-tag';
+import { useMutation } from '@apollo/client';
 import useForm from '../lib/useForm';
 import Form from './styles/Form';
-
+import DisplayError from './ErrorMessage';
+// Remark: this is GraphQL syntax, not Javascript!
+const CREATE_PRODUCT_MUTATION = gql`
+  mutation CREATE_PRODUCT_MUTATION(
+    # which vars are getting passed in? and what types are they
+    $name: String!
+    $description: String!
+    $price: Int!
+    $image: Upload
+  ) {
+    createProduct(
+      data: {
+        name: $name
+        description: $description
+        price: $price
+        status: "AVAILABLE"
+        photo: { create: { image: $image, altText: $name } }
+      }
+    ) {
+      id
+      price
+      description
+      name
+    }
+  }
+`;
 export default function CreateProduct() {
   // state is reactive so when it changes it'll be updated wherever it's been used
   // curly brackets because we are returning an object from the useForm hook and destructuring the inputs and handleChange values
@@ -11,12 +38,36 @@ export default function CreateProduct() {
     price: 343434,
     description: 'Good shoes',
   });
+  const [createProduct, { loading, error, data }] = useMutation(
+    CREATE_PRODUCT_MUTATION,
+    {
+      variables: inputs,
+    }
+  );
+  // console.log(createProduct);
   return (
-    <Form>
-      <fieldset>
+    <Form
+      onSubmit={async (e) => {
+        e.preventDefault(); // This stops the submitting being put on the server side and putting everything in the URL
+        console.log(inputs);
+        // Submit the inputfields to the backend:
+        // const res = await createProduct(); // res is equal to the data that we get from the useMutation
+        await createProduct();
+        // console.log(res);
+        clearForm();
+      }}
+    >
+      <DisplayError error={error} />
+      <fieldset disabled={loading} aria-busy={loading}>
         <label htmlFor="image">
           Image
-          <input type="file" id="image" name="image" onChange={handleChange} />
+          <input
+            required
+            type="file"
+            id="image"
+            name="image"
+            onChange={handleChange}
+          />
         </label>
         <label htmlFor="name">
           Name
