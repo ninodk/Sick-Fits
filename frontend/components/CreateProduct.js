@@ -1,5 +1,6 @@
 import gql from 'graphql-tag';
 import { useMutation } from '@apollo/client';
+import Router from 'next/router';
 import useForm from '../lib/useForm';
 import Form from './styles/Form';
 import DisplayError from './ErrorMessage';
@@ -51,12 +52,22 @@ export default function CreateProduct() {
     <Form
       onSubmit={async (e) => {
         e.preventDefault(); // This stops the submitting being put on the server side and putting everything in the URL
-        console.log(inputs);
+        // console.log(inputs);
+
         // Submit the inputfields to the backend:
-        // const res = await createProduct(); // res is equal to the data that we get from the useMutation
-        await createProduct();
+        // res is equal to the data that we get from the useMutation
+        //    option 1
+        const res = await createProduct();
+        //    option 2
+        // await createProduct();
         // console.log(res);
+
         clearForm();
+
+        // Go to that product's page
+        Router.push({
+          pathname: `/product/${res.data.createProduct.id}`, // OR pathname: `/product/${data.createProduct.id}`,
+        });
       }}
     >
       <DisplayError error={error} />
