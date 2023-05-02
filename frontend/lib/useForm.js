@@ -1,8 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function useForm(initialValue = {}) {
   // Create a state object for our inputs
   const [inputs, setInputs] = useState(initialValue);
+  // This will only happen once, it goes from a string of nothing to a string of the default values that are coming in (in this case: name, desc, price)
+  const initial = Object.values(initialValue).join(''); // Gives us an array of our actual object | .join gives us a string
+  useEffect(() => {
+    // This function runs when the things wee are watching change
+    setInputs(initial);
+  }, [initial]);
 
   function handleChange(e) {
     let { value, name, type } = e.target; // e.target is de input
