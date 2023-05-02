@@ -1,8 +1,8 @@
 import { useState } from 'react';
 
-export default function useForm(initialState = {}) {
+export default function useForm(initialValue = {}) {
   // Create a state object for our inputs
-  const [inputs, setInputs] = useState(initialState);
+  const [inputs, setInputs] = useState(initialValue);
 
   function handleChange(e) {
     let { value, name, type } = e.target; // e.target is de input
@@ -29,7 +29,7 @@ export default function useForm(initialState = {}) {
     });
   }
   function resetForm() {
-    setInputs(initialState);
+    setInputs(initialValue);
   }
   function clearForm() {
     const blankState = Object.fromEntries(
