@@ -24,14 +24,14 @@ export default function Pagination({ page }) {
       <Head>
         <title>Sick Fits - Page {page} of ___</title>
       </Head>
-      <Link href={`products/${page - 1}`}>
+      <Link href={`/products/${page - 1}`}>
         <a aria-disabled={page <= 1}>Prev</a>
       </Link>
       <p>
         Page {page} of {pageCount}
       </p>
       <p>{count} Items Total</p>
-      <Link href={`products/${page + 1}`}>
+      <Link href={`/products/${page + 1}`}>
         <a aria-disabled={page >= pageCount}>Next</a>
       </Link>
     </PaginationStyles>
