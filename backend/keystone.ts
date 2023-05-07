@@ -12,6 +12,7 @@ import {
 import { User } from "./schemas/User";
 import { Product } from "./schemas/Product";
 import { ProductImage } from "./schemas/ProductImage";
+import { CartItem } from "./schemas/CartItem";
 import { insertSeedData } from "./seed-data";
 import { sendPasswordResetEmail } from "./lib/mail";
 // Connnect with our database or when it is unavailable fallback on local
@@ -70,6 +71,7 @@ export default withAuth(
       User, //= User: User
       Product,
       ProductImage,
+      CartItem,
     }),
     // Do you want people to access the Keystone UI to manage items?
     ui: {
