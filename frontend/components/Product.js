@@ -4,7 +4,7 @@ import Title from './styles/Title';
 import PriceTag from './styles/PriceTag';
 import formatMoney from '../lib/formatMoney';
 import DeleteProduct from './DeleteProduct';
-import AddToCart from './styles/AddToCart';
+import AddToCart from './AddToCart';
 
 export default function Product({ product }) {
   return (
