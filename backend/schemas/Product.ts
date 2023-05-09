@@ -3,10 +3,19 @@
 /* eslint-disable prettier/prettier */
 import { integer, relationship, select, text } from "@keystone-next/fields";
 import { list } from "@keystone-next/keystone/schema";
+import { isSignedIn } from "../access";
 
 export const Product = list({
-  // TODO:
-  // Access:
+  // Access Control can be set on the entire list or specific fields
+  //  Each access can indicate if it can CRUD it
+  //  You can either declare it true or false wether someone can CRUD it or not
+  //  OR assign a function to it that return true or false for us
+  access: {
+    create: isSignedIn,
+    read: isSignedIn,
+    update: isSignedIn,
+    delete: isSignedIn,
+  },
   fields: {
     name: text({ isRequired: true }),
     description: text({
