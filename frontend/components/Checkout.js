@@ -8,6 +8,8 @@ import { loadStripe } from '@stripe/stripe-js';
 import styled from 'styled-components';
 import { useState } from 'react';
 import nProgress from 'nprogress';
+import gql from 'graphql-tag';
+import { useMutation } from '@apollo/client';
 import SickButton from './styles/SickButton';
 
 const CheckoutFormStyles = styled.form`
@@ -17,6 +19,20 @@ const CheckoutFormStyles = styled.form`
   padding: 1rem;
   display: grid;
   grid-gap: 1rem;
+`;
+
+const CREATE_ORDER_MUTATION = gql`
+  mutation CREATE_ORDER_MUTATION($token: String!) {
+    checkout(token: $token) {
+      id
+      charge
+      total
+      items {
+        id
+        name
+      }
+    }
+  }
 `;
 const stripeLib = loadStripe(process.env.NEXT_PUBLIC_STRIPE_KEY);
 
@@ -28,6 +44,9 @@ function CheckoutForm() {
   const stripe = useStripe();
   const elements = useElements();
 
+  const [checkout, { error: graphQLError }] = useMutation(
+    CREATE_ORDER_MUTATION
+  );
   async function handleSubmit(e) {
     // 1. Stop the form from submitting and turn the loader on
     e.preventDefault();
@@ -43,8 +62,17 @@ function CheckoutForm() {
     // 4. Handle any errors from stripe
     if (error) {
       setError(error);
+      nProgress.done();
+      return; // stops the checkout from happening
     }
     // 5. Send the token from step 3 to our Keystone server, via a custom mutation
+    const order = await checkout({
+      variables: {
+        token: paymentMethod.id,
+      },
+    });
+    console.log('Finished with the order!!');
+    console.log(order);
     // 6. Change the page to view the order
     // 7. Close the cart
     // 8. Turn the loader off
@@ -54,6 +82,7 @@ function CheckoutForm() {
   return (
     <CheckoutFormStyles onSubmit={handleSubmit}>
       {error && <p style={{ fontSize: 12 }}>{error.message}</p>}
+      {graphQLError && <p style={{ fontSize: 12 }}>{graphQLError.message}</p>}
       <CardElement />
       <SickButton>Check Out Now</SickButton>
     </CheckoutFormStyles>
