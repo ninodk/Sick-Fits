@@ -112,7 +112,10 @@ async function checkout(
     },
   });
   // 7. Clean up any old cart items
-  const cartItemIds = cartItems.map((cartItem) => cartItem.id);
+  //  We need to map over the unfiltered user cartItems, so that wether or not it has a product, they all get deleted after checkout.
+  //    Filtered cartItems: const cartItemIds = user.cart.map((cartItem) => cartItem.id);
+  //    Unfiltered cartItems: user.cart
+  const cartItemIds = user.cart.map((cartItem) => cartItem.id);
   await context.lists.CartItem.deleteMany({
     ids: cartItemIds,
   });
