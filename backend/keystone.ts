@@ -19,6 +19,7 @@ import { Role } from "./schemas/Role";
 import { insertSeedData } from "./seed-data";
 import { sendPasswordResetEmail } from "./lib/mail";
 import { extendGraphqlSchema } from "./mutations";
+import { permissionsList } from "./schemas/fields";
 // Connnect with our database or when it is unavailable fallback on local
 const databaseURL =
   process.env.DATABASE_URL || "mongodb://localhost/keystone-sick-fits-tutorial";
@@ -91,7 +92,9 @@ export default withAuth(
         !!session?.data,
     },
     session: withItemData(statelessSessions(sessionConfig), {
-      User: `id`, // Passes the id in any other data we query along with every single session
+      // GraphQL Query
+      //  Passes the id in any other data we query along with every single session
+      User: `id name email role { ${permissionsList.join(" ")} }`,
     }),
   })
 );
