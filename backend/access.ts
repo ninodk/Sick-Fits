@@ -39,6 +39,10 @@ export const permissions = {
 // Rules can return a boolean or a filter which limits which products they can CRUD.
 export const rules = {
   canManageProducts({ session }: ListAccessArgs) {
+    // 0. Checking if there is a user signed in, if not, not authorised to see any of this
+    if (!isSignedIn({ session })) {
+      return false;
+    }
     // 1. Do they have the permission of canManageProducts?
     if (permissions.canManageProducts({ session })) {
       return true;
@@ -47,6 +51,10 @@ export const rules = {
     return { user: { id: session.itemId } }; // WHERE Filter
   },
   canReadProduct({ session }: ListAccessArgs) {
+    // 0. Checking if there is a user signed in, if not, not authorised to see any of this
+    if (!isSignedIn({ session })) {
+      return false;
+    }
     // If they have the permission to manage all products
     if (permissions.canManageProducts({ session })) {
       return true; // they can read everything
