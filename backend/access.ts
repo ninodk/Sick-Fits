@@ -54,4 +54,16 @@ export const rules = {
     // Otherwise, they should only see available products (based on the status fields)
     return { status: "AVAILABLE" }; // Where clause
   },
+  canManageOrderItems({ session }: ListAccessArgs) {
+    // 0. Checking if there is a user signed in, if not, not authorised to see any of this
+    if (!isSignedIn({ session })) {
+      return false;
+    }
+    // 1. Do they have the permission of canManageCart?
+    if (permissions.canManageCart({ session })) {
+      return true;
+    }
+    // 2. If not, user should only be able to manage order items if the order is associated with the current user
+    return { order: { user: { id: session.itemId } } }; // WHERE Filter
+  },
 };

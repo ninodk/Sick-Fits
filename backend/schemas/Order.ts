@@ -10,8 +10,15 @@ import {
 } from "@keystone-next/fields";
 import { list } from "@keystone-next/keystone/schema";
 import formatMoney from "../lib/formatMoney";
+import { isSignedIn, rules } from "../access";
 
 export const Order = list({
+  access: {
+    create: isSignedIn,
+    read: rules.canOrder,
+    update: () => false, // you have to return a arrow function that returns false
+    delete: () => false,
+  },
   fields: {
     // virtual field is calculated on demand, not stored in the database, but generated as we need it
     //  if it's not going to be in the db, then we need to specify what type it'll return
