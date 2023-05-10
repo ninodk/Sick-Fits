@@ -86,4 +86,17 @@ export const rules = {
     // 2. If not, user should only be able to manage order items if the order is associated with the current user
     return { order: { user: { id: session.itemId } } }; // WHERE Filter
   },
+  canManageUsers({ session }: ListAccessArgs) {
+    // 0. Checking if there is a user signed in, if not, not authorised to see any of this
+    if (!isSignedIn({ session })) {
+      return false;
+    }
+    // 1. Do they have the permission of canManageUsers?
+    if (permissions.canManageUsers({ session })) {
+      return true;
+    }
+    // 2. If not, user should only be able to update themselves
+    //  remark: we don't have an associated user with User, it's just an id
+    return { id: session.itemId }; // WHERE Filter
+  },
 };
