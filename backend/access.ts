@@ -46,4 +46,12 @@ export const rules = {
     // 2. If not, do they own this item?
     return { user: { id: session.itemId } }; // WHERE Filter
   },
+  canReadProduct({ session }: ListAccessArgs) {
+    // If they have the permission to manage all products
+    if (permissions.canManageProducts({ session })) {
+      return true; // they can read everything
+    }
+    // Otherwise, they should only see available products (based on the status fields)
+    return { status: "AVAILABLE" }; // Where clause
+  },
 };

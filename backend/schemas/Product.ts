@@ -12,7 +12,7 @@ export const Product = list({
   //  OR assign a function to it that return true or false for us
   access: {
     create: isSignedIn,
-    read: isSignedIn,
+    read: rules.canReadProduct,
     update: rules.canManageProducts,
     delete: rules.canManageProducts,
   },
